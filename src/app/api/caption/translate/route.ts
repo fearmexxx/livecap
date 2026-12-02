@@ -12,6 +12,7 @@ import {
 import type { GlossaryEntry } from "@/lib/caption/types";
 import { getConfiguredPin, hasWriteAccess, PIN_REQUIRED_MESSAGE } from "@/lib/caption/security";
 import { resolveEngine, resolveKeys } from "@/lib/caption/translationEngines";
+import { reasoningFor, shouldTryFallbackModel, translateModelChain } from "@/lib/caption/translateModels";
 import { readApiUsage } from "@/lib/caption/usage";
 import { recordUsage } from "@/lib/caption/usageServer";
 
@@ -131,7 +132,8 @@ async function translateWithChatApi(
       model,
       messages,
       temperature: 0.1,
-      max_tokens: 400,
+      // Leaves room for the short "minimal" thinking that newer models can't switch off
+      max_tokens: 800,
       ...extraBody,
     }),
   });
@@ -202,7 +204,7 @@ export async function POST(req: NextRequest) {
       speakerName = "",
       engine: requestedEngine = "auto",
       openrouterApiKey,
-      openrouterTranslateModel = "google/gemini-2.5-flash",
+      openrouterTranslateModel,
       openaiApiKey,
       openaiModel = "gpt-4o-mini",
       deeplApiKey,
@@ -257,18 +259,30 @@ export async function POST(req: NextRequest) {
 
     try {
       if (engine === "openrouter" && orKey) {
-        usedModel = openrouterTranslateModel || "google/gemini-2.5-flash";
-        ({ text: translated, ...usage } = await translateWithChatApi(
-          "https://openrouter.ai/api/v1/chat/completions",
-          orKey,
-          openrouterTranslateModel || "google/gemini-2.5-flash",
-          llmArgs,
-          { "HTTP-Referer": "https://livecap.vbe.vn", "X-Title": "VBE LiveCap Studio" },
-          // Sentence-by-sentence live translation gains nothing from "thinking": it only adds
-          // latency and cost, and can use up max_tokens so the reply comes back empty.
-          // usage.include asks OpenRouter for the cost of each call, shown on the monitoring page
-          { reasoning: { enabled: false }, usage: { include: true } }
-        ));
+        // The chosen model first, then a second paid model if the first is gone or refuses the request,
+        // and only then free Google (below)
+        const chain = translateModelChain(openrouterTranslateModel);
+        for (let i = 0; i < chain.length; i++) {
+          usedModel = chain[i];
+          try {
+            ({ text: translated, ...usage } = await translateWithChatApi(
+              "https://openrouter.ai/api/v1/chat/completions",
+              orKey,
+              usedModel,
+              llmArgs,
+              { "HTTP-Referer": "https://livecap.vbe.vn", "X-Title": "VBE LiveCap Studio" },
+              // usage.include asks OpenRouter for the cost of each call, shown on the monitoring page
+              { reasoning: reasoningFor(usedModel), usage: { include: true } }
+            ));
+            if (i > 0) {
+              warning = `${chain[0]} unavailable; translated with ${usedModel}.`;
+            }
+            break;
+          } catch (err) {
+            if (i === chain.length - 1 || !shouldTryFallbackModel(err)) throw err;
+            console.warn(`[translate] ${usedModel} failed → trying ${chain[i + 1]}:`, (err as Error)?.message);
+          }
+        }
       } else if (engine === "openai" && oaKey) {
         usedModel = openaiModel || "gpt-4o-mini";
         ({ text: translated, ...usage } = await translateWithChatApi(
@@ -317,6 +331,7 @@ export async function POST(req: NextRequest) {
       sourceLang,
       cached: false,
       engine: usedEngine,
+      model: usedModel || undefined,
       fallback: !!warning,
       warning,
       latencyMs: Date.now() - startTime,

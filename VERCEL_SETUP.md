@@ -8,7 +8,7 @@ Nothing is installed on the laptop, and the API key stays on the server.
 | Hall login | One password per hall (`hall-1` … `hall-5`). A hall login can only run its own hall. The admin password opens every hall. |
 | Private output links | **Copy vMix URL** and **LED Stage** add a hall key (`&k=…`) to the link. vMix, OBS or a second computer opens it without logging in. The key can only read captions. |
 | Upstash Redis | Shares captions between the console and the vMix / OBS / LED computers. |
-| `OPENROUTER_API_KEY` | Gemini 2.5 Flash translation for every hall, kept on the server. |
+| `OPENROUTER_API_KEY` | Gemini 3.5 Flash-Lite translation for every hall, kept on the server. |
 
 Plan: commercial use needs Vercel **Pro**. Upstash Redis pay-as-you-go costs about $1 per event day for 5 halls.
 

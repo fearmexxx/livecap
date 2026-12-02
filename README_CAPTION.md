@@ -13,7 +13,7 @@ Hỗ trợ đầu ra linh hoạt, có thể định dạng kích thước tùy b
    - Dịch thời gian thực sang **Tiếng Việt (`vi`)** với độ trễ siêu thấp (~200ms - 400ms).
    - **Đa dạng động cơ nhận diện giọng nói (STT Engines)**:
      - 🌐 **Web Speech API**: Tích hợp sẵn trong Google Chrome / Edge, hoàn toàn miễn phí, xử lý thời gian thực.
-     - ☁️ **OpenRouter API (`openai/gpt-transcribe`)**: Hỗ trợ API đám mây cao cấp nhất từ OpenRouter với mô hình phiên âm chuyên dụng `openai/gpt-transcribe` và dịch thuật qua Gemini 2.5 Flash / GPT-4o-mini / DeepSeek V3.
+     - ☁️ **OpenRouter API (`openai/gpt-transcribe`)**: Hỗ trợ API đám mây cao cấp nhất từ OpenRouter với mô hình phiên âm chuyên dụng `openai/gpt-transcribe` và dịch thuật qua Gemini 3.5 Flash-Lite (dự phòng: GPT-6.1 Terra).
      - ⚡ **Local Hardware GPU Acceleration (NVIDIA CUDA & INTEL Arc / Iris Xe)**: Máy chủ cục bộ Whisper AI tăng tốc trực tiếp bằng card đồ họa rời Intel Arc A750 / Iris Xe (OpenVINO) hoặc NVIDIA RTX (CUDA) và CPU đa nhân. Hoạt động 100% offline, độ bảo mật và tính chủ động tuyệt đối.
    - Hiển thị cả từ tạm thời (interim word streaming) khi diễn giả đang nói và hoàn thiện dấu câu khi dứt câu.
    - Bộ từ điển sự kiện (Glossary): Cho phép định nghĩa trước tên VIP, thương hiệu, thuật ngữ chuyên môn (ví dụ: `CEO -> Tổng giám đốc`, `AI -> Trí tuệ nhân tạo`, `Samsung -> Samsung`).

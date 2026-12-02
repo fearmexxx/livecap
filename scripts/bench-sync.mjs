@@ -251,7 +251,7 @@ function benchConfig() {
     boxPaddingX: 32, boxPaddingY: 16, borderRadius: 16, maxWidthPercent: 92, displayMode: "bilingual", position: "bottom",
     alignment: "center", maxLines: 3, autoClearSec: 7, showSpeakerBadge: true, speakerLabel: "Diễn giả 1", activeSpeakerId: "spk-1",
     speakers: Array.from({ length: 5 }, (_, i) => ({ id: `spk-${i + 1}`, name: `Diễn giả ${i + 1}`, role: "Keynote", color: "#F6C445" })),
-    ledSafeMarginPx: 24, sourceLanguage: "ko-KR", sttEngine: "webspeech", openrouterTranslateModel: "google/gemini-2.5-flash",
+    ledSafeMarginPx: 24, sourceLanguage: "ko-KR", sttEngine: "webspeech", openrouterTranslateModel: "google/gemini-3.5-flash-lite",
     interimTranslation: true, translationEngine: "auto",
     customGlossary: Array.from({ length: 60 }, (_, i) => ({ from: `용어 ${i} 반도체 투자`, to: `thuật ngữ ${i} đầu tư bán dẫn` })),
     eventContext: "Hội nghị đầu tư Hàn Quốc - Việt Nam 2026. ".repeat(20),

@@ -181,12 +181,12 @@ describe("Usage counters for the monitoring page", () => {
 
   test("counts a Gemini translation with its tokens and cost", () => {
     const now = Date.UTC(2026, 10, 15, 3, 0);
-    const { incr, latest } = usageChanges({ kind: "translate", ok: true, ms: 900, tokensIn: 400, tokensOut: 30, cost: 0.0002, engine: "openrouter", model: "google/gemini-2.5-flash" }, now);
+    const { incr, latest } = usageChanges({ kind: "translate", ok: true, ms: 900, tokensIn: 400, tokensOut: 30, cost: 0.0002, engine: "openrouter", model: "google/gemini-3.5-flash-lite" }, now);
     assert.equal(incr.tr_req, 1);
     assert.equal(incr.tok_in, 400);
     assert.equal(incr.cost, 0.0002);
     assert.equal(incr[`t:${minuteOfDay(now)}`], 430);
-    assert.equal(latest.model, "google/gemini-2.5-flash");
+    assert.equal(latest.model, "google/gemini-3.5-flash-lite");
     assert.equal(latest.last_error, undefined);
   });
 

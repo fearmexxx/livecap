@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { CaptionConfig, GlossaryEntry, TranslationEngine, STTEngine } from "@/lib/caption/types";
 import { requestTranslation } from "@/lib/caption/translateClient";
+import { TRANSLATE_MODEL_OPTIONS, resolveTranslateModel } from "@/lib/caption/translateModels";
 import { getStoredPin, setStoredPin } from "@/lib/caption/clientAuth";
 import {
   Plus,
@@ -799,13 +800,17 @@ export default function ConsoleSettings({
                   <Label>LLM Dịch Thuật</Label>
                   <select
                     className={selectCls}
-                    value={config.openrouterTranslateModel || "google/gemini-2.5-flash"}
+                    value={resolveTranslateModel(config.openrouterTranslateModel)}
                     onChange={(e) => onChange({ openrouterTranslateModel: e.target.value })}
                   >
-                    <option value="google/gemini-2.5-flash">Gemini 2.5 Flash (Nhanh & Tốt)</option>
-                    <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
-                    <option value="deepseek/deepseek-chat">DeepSeek V3</option>
-                    <option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku</option>
+                    {TRANSLATE_MODEL_OPTIONS.map((o) => (
+                      <option key={o.id} value={o.id}>{o.label}</option>
+                    ))}
+                    {!TRANSLATE_MODEL_OPTIONS.some((o) => o.id === resolveTranslateModel(config.openrouterTranslateModel)) && (
+                      <option value={resolveTranslateModel(config.openrouterTranslateModel)}>
+                        {resolveTranslateModel(config.openrouterTranslateModel)}
+                      </option>
+                    )}
                   </select>
                 </div>
               </div>
@@ -953,7 +958,7 @@ export default function ConsoleSettings({
                     🟢 Google Neural Translate (Built-in Free, Multi-mirror Fallback, ~150ms)
                   </option>
                   <option value="openrouter">
-                    🟠 OpenRouter LLM Translation (Gemini 2.5 Flash / GPT-4o-mini / DeepSeek)
+                    🟠 OpenRouter LLM Translation (Gemini 3.5 Flash-Lite)
                   </option>
                   <option value="openai">
                     🟣 OpenAI API (GPT-4o-mini / Custom API Key)
@@ -975,7 +980,7 @@ export default function ConsoleSettings({
                     ? "DeepL Engine selected. Provide your Auth Key below."
                     : config.translationEngine !== "google-free"
                     ? "Auto: dùng OpenRouter (Gemini) nếu có API key (trong trình duyệt hoặc livecap.env), nếu không thì Google miễn phí. Bảng điều khiển sẽ cảnh báo khi dịch lỗi."
-                    : "Google Translate miễn phí: nhanh nhưng dịch từng câu không có ngữ cảnh. Để dịch chính xác cho sự kiện, nên dùng OpenRouter (Gemini 2.5 Flash) + điền Ngữ cảnh sự kiện."}
+                    : "Google Translate miễn phí: nhanh nhưng dịch từng câu không có ngữ cảnh. Để dịch chính xác cho sự kiện, nên dùng OpenRouter (Gemini 3.5 Flash-Lite) + điền Ngữ cảnh sự kiện."}
                 </span>
               </div>
             </div>
