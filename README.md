@@ -21,7 +21,7 @@ Designed specifically for event production crews, broadcast engineers, and AV te
   - Ultra-low latency streaming translation to **🇻🇳 Vietnamese (`vi`)** (~200ms - 400ms).
   - **Triple STT Engine Architecture**:
     - 🌐 **Web Speech API**: Zero-cost, realtime in Google Chrome & Microsoft Edge.
-    - ☁️ **OpenRouter Cloud STT (`openai/gpt-transcribe`)**: High-accuracy transcription using OpenAI's specialized audio model, with translation options powered by Gemini 2.5 Flash, GPT-4o-mini, and DeepSeek.
+    - ☁️ **OpenRouter Cloud STT (`openai/gpt-transcribe`)**: High-accuracy transcription using OpenAI's specialized audio model, with translation options powered by Gemini 3.5 Flash-Lite (GPT-6.1 Terra as paid fallback).
     - ⚡ **Local Hardware GPU Acceleration (NVIDIA CUDA & Apple Silicon)**: Local standalone faster-whisper server on NVIDIA RTX/GTX (CUDA), or on Apple Silicon Macs (M1–M4) via MLX on the Mac GPU (`./run_local_gpu_server.sh`). Falls back to CPU elsewhere. Speech never leaves the machine.
   - Shows real-time interim words as the speaker speaks, finalizing punctuation and grammar on speech pause.
   - Automatic silence reconnection: keeps listening continuously across multi-hour summit keynotes.
@@ -79,7 +79,7 @@ Each zip carries its own Node.js: unzip, double-click **START LiveCap**, type th
 ### One-command start from source
 
 1. Clone or download the repository: `git clone https://github.com/fearmexxx/livecap.git`
-2. Optional: copy `.env.example` to `.env.local` and add an `OPENROUTER_API_KEY` for higher-quality Gemini translation.
+2. Optional: copy `.env.example` to `.env.local` and add an `OPENROUTER_API_KEY` for higher-quality Gemini 3.5 Flash-Lite translation.
 3. Windows: double-click **`start_room.bat`**. macOS / Linux: `./start_room.sh`.
    The first run installs dependencies and builds the production version, then opens `http://localhost:3000/caption`.
 

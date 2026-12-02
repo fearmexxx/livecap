@@ -21,7 +21,7 @@ share a network or a server, so a problem in one room never affects the others.
    `LiveCap-<version>-darwin-x64.zip` (older Intel Mac). To build them yourself: `npm ci && npm run portable`
    (output in `dist/portable/`). Each zip contains its own Node.js, so the laptop needs no Node, npm or git.
 2. **Add the translation key once.** Unzip one copy, open `livecap.env` in Notepad / TextEdit and paste an
-   OpenRouter key after `OPENROUTER_API_KEY=`. With a key, the "Auto" engine uses Gemini 2.5 Flash, which handles
+   OpenRouter key after `OPENROUTER_API_KEY=`. With a key, the "Auto" engine uses Gemini 3.5 Flash-Lite, which handles
    Korean better than free Google and avoids the free endpoints' rate limits. Without a key, Auto uses free Google.
    Then copy this folder (not the original zip) to every laptop, for example to the Desktop.
 3. **Set up every hall on one laptop.** Start LiveCap (below), switch between Hall 1 to Hall 5 with the

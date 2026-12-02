@@ -32,7 +32,7 @@
    - **Sentence Assembler (`SentenceAssembler`)**: Buffers short ASR fragments into complete grammatical sentences before translating, eliminating broken phrase-by-phrase literal translations.
    - **VAD-Based Audio Segmentation (`startVadSegmentation`)**: Cuts audio chunks for Whisper/OpenRouter on natural speech pauses (`550ms` silence after speech) rather than fixed 3-second slices that chop words in half.
    - **No Dropped Speech Queue**: Replaced the single-chunk drop guard with a FIFO segment queue (`MAX_SEGMENT_QUEUE = 4`) and ordered translation emission (`drainPending`) so sentences always appear in spoken order.
-   - **Context-Aware AI Interpreter Prompt (`buildInterpreterMessages`)**: Sends the previous 3 sentences as read-only context, current speaker name, event topic/domain (`eventContext`), and mandatory glossary pairs to OpenRouter (`google/gemini-2.5-flash` / `gpt-4o-mini`) and OpenAI.
+   - **Context-Aware AI Interpreter Prompt (`buildInterpreterMessages`)**: Sends the previous 3 sentences as read-only context, current speaker name, event topic/domain (`eventContext`), and mandatory glossary pairs to OpenRouter (`google/gemini-3.5-flash-lite`, fallback `openai/gpt-6.1-terra`) and OpenAI.
    - **Pre- & Post-Translation Glossary Enforcement**: Protects Korean Hangul (`삼성전자`) and English acronyms (`AI`, `VBE`, `HCMC`) before calling Google/DeepL and verifies them post-translation.
    - **Whisper Hallucination Filter (`isLikelyHallucination` + segment confidence checks)**: Filters out silence hallucinations (`"Thank you for watching"`, `"시청해 주셔서 감사합니다"`, repetition loops, and high `no_speech_prob` segments).
 8. **Automated Unit Test Suite (`npm test`)**:
@@ -73,7 +73,7 @@ The upcoming event requires **5 independent halls, each with its own laptop + au
    - Note on `node_modules`: `E:\2026\livecap\node_modules` is currently a symlink/junction to `E:\2026\vbe\node_modules`. When copying `E:\2026\livecap` to 5 standalone event laptops, either run `npm ci --omit=dev` (or copy real `node_modules`) or configure `output: "standalone"` in `next.config.ts` so the bundle is self-contained without needing `E:\2026\vbe`.
 
 ### Task B — Recommended Live Event Settings for Highest Translation Accuracy
-- **Best Translation Quality**: Set **Translation Engine** = `OpenRouter LLM` (`google/gemini-2.5-flash` or `openai/gpt-4o-mini`), set `OPENROUTER_API_KEY` in `.env.local` (or UI), and fill in the **Ngữ cảnh sự kiện (Event Context)** box + **Glossary** for each hall.
+- **Best Translation Quality**: Set **Translation Engine** = `OpenRouter LLM` (`google/gemini-3.5-flash-lite` by default), set `OPENROUTER_API_KEY` in `.env.local` (or UI), and fill in the **Ngữ cảnh sự kiện (Event Context)** box + **Glossary** for each hall.
 - **Best STT Setup for Mixer Input**: Connect the mixer's AUX/Sub-group (voice only, no BGM) via USB audio interface; use **Web Speech API** if stable wired Ethernet is available, or **Local GPU (`small` model)** / **OpenRouter (`openai/gpt-transcribe`)** with VAD segmentation (`6s` max segment).
 
 ---

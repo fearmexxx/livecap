@@ -7,7 +7,7 @@
  *   1. Logs in to the hall.
  *   2. Sends a scripted Korean talk, sentence by sentence, with the previous lines as context, the
  *      way the console does, and checks each Vietnamese line (no Korean left, numbers like 억/조
- *      converted, titles like 회장님 translated, Gemini used with no fallback).
+ *      converted, titles like 회장님 translated, the LLM used with no fallback).
  *   3. Posts each line to the hall's screen and reads it back through the hall's view-key link.
  * Then it checks the halls stay apart: one hall's view key cannot read another hall, a hall login
  * cannot post to another hall, signed-out requests are refused, and a wrong password is refused.
@@ -220,7 +220,7 @@ async function runHall(hall, talk, runId) {
     });
     const roundTrip = Date.now() - started;
     const vi = String(res.data?.translatedText || "").trim();
-    const engine = String(res.data?.engine || "");
+    const engine = String(res.data?.engine || "") + (res.data?.model ? ` ${res.data.model}` : "");
     const problems = [];
     if (res.status !== 200) problems.push(`HTTP ${res.status}`);
     if (res.data?.failed) problems.push(`failed: ${res.data?.error || "unknown"}`);

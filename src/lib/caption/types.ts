@@ -116,7 +116,7 @@ export interface CaptionConfig {
   eventContext?: string;             // Topic/domain hint for the AI interpreter (big accuracy gain)
   interimTranslation?: boolean;      // Show fast preview translation while speaker is mid-sentence
   hallName?: string;                 // Display name for this hall / laptop profile
-  openrouterTranslateModel?: string; // e.g. 'google/gemini-2.5-flash' or 'openai/gpt-4o-mini'
+  openrouterTranslateModel?: string; // e.g. 'google/gemini-3.5-flash-lite' (see translateModels.ts)
   openaiApiKey?: string;
   openaiModel?: string;
   deeplApiKey?: string;
@@ -170,7 +170,7 @@ export const DEFAULT_CAPTION_CONFIG: CaptionConfig = {
   openrouterApiKey: '',
   openrouterModel: 'openai/gpt-transcribe',
   openrouterBaseUrl: 'https://openrouter.ai/api/v1',
-  openrouterTranslateModel: 'google/gemini-2.5-flash',
+  openrouterTranslateModel: 'google/gemini-3.5-flash-lite',
   localGpuUrl: 'http://127.0.0.1:8000',
   localGpuModel: 'base',
   hardwareDevice: 'auto',
